@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《以交易为生》详细总结与讲解</title>
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --paper: #fffdf8;
+    --ink: #262626;
+    --muted: #6d6a63;
+    --line: #e7dfd0;
+    --accent: #8a5a2b;
+    --accent-2: #23395b;
+    --soft: #f0e6d6;
+    --green: #2f5d50;
+    --red: #8d3b2d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at top left, rgba(138,90,43,.12), transparent 34rem),
+      linear-gradient(180deg, #fbf8f1, var(--bg));
+    line-height: 1.72;
+  }
+  header {
+    padding: 56px 22px 34px;
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .hero {
+    background: rgba(255,253,248,.82);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 34px;
+    box-shadow: 0 18px 60px rgba(64, 44, 25, .08);
+  }
+  .eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: .08em;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.12;
+    color: #1f1f1f;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 850px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    background: #fffaf1;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #4a4035;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(255, 253, 248, .93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 10px 22px;
+  }
+  nav a {
+    color: var(--accent-2);
+    text-decoration: none;
+    white-space: nowrap;
+    font-weight: 650;
+    font-size: 14px;
+    padding: 7px 10px;
+    border-radius: 999px;
+  }
+  nav a:hover { background: var(--soft); }
+  main {
+    padding: 30px 22px 70px;
+  }
+  section {
+    margin: 22px 0;
+  }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 8px 30px rgba(64,44,25,.05);
+  }
+  h2 {
+    font-size: 30px;
+    margin: 0 0 16px;
+    color: #1f1f1f;
+  }
+  h3 {
+    font-size: 23px;
+    margin: 0 0 12px;
+    color: var(--accent-2);
+  }
+  h4 {
+    margin: 18px 0 8px;
+    font-size: 17px;
+  }
+  p { margin: 10px 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 5px 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .stat, .concept {
+    background: #fffaf1;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .stat b {
+    display: block;
+    font-size: 26px;
+    color: var(--accent);
+  }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .concept h4 {
+    margin-top: 0;
+    color: var(--accent);
+  }
+  .thesis {
+    border-left: 5px solid var(--accent);
+    padding: 14px 18px;
+    background: #fff8ec;
+    border-radius: 14px;
+  }
+  .chapter-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    margin: 18px 0;
+  }
+  .core {
+    background: #eef3f2;
+    border-left: 5px solid var(--green);
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin: 12px 0 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 12px;
+    vertical-align: top;
+  }
+  th {
+    background: #efe3d1;
+    color: #2c241b;
+    text-align: left;
+  }
+  tr:nth-child(even) td { background: #fffaf3; }
+  .formula {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    background: #f5efe4;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .workflow {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+  }
+  .workflow li {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .workflow li:last-child { border-bottom: 0; }
+  .workflow strong { color: var(--accent-2); }
+  .mistakes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .mistake {
+    background: #fff8f4;
+    border: 1px solid #ead4ca;
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .mistake h4 { color: var(--red); margin-top: 0; }
+  details {
+    background: #fffaf1;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 18px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 750;
+    color: var(--accent-2);
+  }
+  .toc-list {
+    columns: 2;
+    column-gap: 36px;
+    margin-top: 12px;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .checklist label {
+    display: block;
+    background: #fffaf1;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  footer {
+    padding: 30px 22px 55px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 820px) {
+    .grid, .mistakes, .checklist { grid-template-columns: 1fr; }
+    .workflow li { grid-template-columns: 1fr; }
+    .toc-list { columns: 1; }
+    .hero, .panel, .chapter-card { padding: 20px; }
+  }
+  @media print {
+    nav { display: none; }
+    body { background: white; }
+    .panel, .chapter-card, .hero { box-shadow: none; break-inside: avoid; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <span class="eyebrow">读书笔记 · 详细总结 · HTML版</span>
+    <h1>《以交易为生》详细总结与讲解</h1>
+    <p class="subtitle">这份 HTML 根据你上传的 EPUB 整理，采用“核心观点 + 章节详解 + 指标说明 + 交易流程 + 风险清单”的结构，帮助快速把握全书框架。内容为概括性学习笔记，没有复刻原书正文。</p>
+    <div class="meta">
+      <span class="pill">书名：以交易为生(珍藏版) (华章经典•金融投资)</span>
+      <span class="pill">作者：亚历山大·埃尔德(Alexander Elder)</span>
+      <span class="pill">出版方：机械工业出版社</span>
+      <span class="pill">出版日期：2010-04-01</span>
+      <span class="pill">整理日期：2026-07-05</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#overview">总览</a>
+    <a href="#structure">框架</a>
+    <a href="#chapters">章节详解</a>
+    <a href="#indicators">指标速查</a>
+    <a href="#system">交易系统</a>
+    <a href="#risk">风险管理</a>
+    <a href="#mistakes">常见误区</a>
+    <a href="#toc">原书目录</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="overview" class="panel">
+    <h2>一、全书总览</h2>
+    <div class="thesis">
+      <strong>一句话总结：</strong>《以交易为生》不是一本单纯讲技术指标的书，而是一本把交易心理、群体行为、技术分析、交易系统和资金管理整合起来的交易生存手册。
+    </div>
+    <p>本书的底层逻辑可以概括为：市场会持续诱惑交易者犯错；技术分析可以帮助观察买卖力量；交易系统可以减少主观冲动；资金管理决定你能不能活到优势发挥作用的那一天。</p>
+    <p>作者亚历山大·埃尔德有精神医学背景，因此他特别强调：交易失败常常不是因为“看不懂图”，而是因为人在压力下无法控制自己。贪婪让人过度交易，恐惧让人提前出场，幻想让人拒绝止损，自尊让人把亏损变成与市场较劲。</p>
+
+    <div class="grid">
+      <div class="stat"><b>56</b><span>EPUB 中的 HTML/XHTML 文件数</span></div>
+      <div class="stat"><b>297</b><span>自动提取到的目录条目</span></div>
+      <div class="stat"><b>162,367</b><span>估算正文字符数</span></div>
+    </div>
+  </section>
+
+  <section id="structure" class="panel">
+    <h2>二、核心框架：交易的五个层次</h2>
+    <div class="grid">
+      <div class="concept">
+        <h4>1. 心理</h4>
+        <p>承认自己会冲动、会幻想、会逃避亏损。交易纪律首先是心理纪律。</p>
+      </div>
+      <div class="concept">
+        <h4>2. 群体</h4>
+        <p>价格来自买卖双方的即时共识，趋势来自群体情绪的持续强化。</p>
+      </div>
+      <div class="concept">
+        <h4>3. 图表</h4>
+        <p>支撑、压力、趋势线、缺口和形态，是群体记忆与力量变化的痕迹。</p>
+      </div>
+      <div class="concept">
+        <h4>4. 指标</h4>
+        <p>指标不是答案，而是工具。趋势指标、振荡指标、成交量指标各有适用环境。</p>
+      </div>
+      <div class="concept">
+        <h4>5. 风控</h4>
+        <p>最重要的问题不是“能赚多少”，而是“错了会亏多少，连续错还能不能活”。</p>
+      </div>
+      <div class="concept">
+        <h4>6. 执行</h4>
+        <p>系统、仓位、止损都写清楚后，还要能在信号出现时执行，而不是犹豫或乱改。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <h2>三、章节详解</h2>
+    
+<section id="intro" class="chapter-card">
+  <h3>导言：交易不是“找机会”，而是先理解游戏规则</h3>
+  <div class="core"><strong>核心：</strong>全书开场先打破幻想：交易并不是简单的赚钱工具，而是一个有成本、有心理压力、还会放大人性弱点的负和游戏。</div>
+  <div class="explain"><p>作者把交易描述成自由度极高但失败率也极高的职业。许多人迷恋的是“通过思考赚钱”的自由，却低估了市场会把冲动、贪婪、恐惧和自欺放大。</p><p>“负和游戏”是理解全书的第一块基石：交易者之间看似有人赢有人输，但佣金、点差、滑点、信息差和执行成本会不断从参与者账户里抽血。因此，仅仅比别人聪明一点还不够，必须拥有纪律、优势和风险控制。</p><p>导言最重要的提醒是：想成功不能只停留在嘴上。很多人说自己想赚钱，却不断做冲动型交易；真正的学习从承认自己会犯错、会失控、会幻想开始。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>交易成本会把零和游戏变成负和游戏。</li><li>交易成功的关键不只在技术指标，更在心理与自律。</li><li>学习交易必须从诚实面对自己的行为模式开始。</li></ul>
+</section>
+
+
+<section id="ch1" class="chapter-card">
+  <h3>第1章 个体心理：最大的敌人往往不是市场，而是自己</h3>
+  <div class="core"><strong>核心：</strong>这一章讲交易者为什么会输：不是不知道买卖按钮在哪，而是被幻想、崇拜、赌博冲动、自毁倾向和情绪化决策牵着走。</div>
+  <div class="explain"><p>作者认为，人们进入市场有理性原因，也有非理性原因。赚钱、自由、智力挑战是正常动机，但一夜暴富、证明自己、寻求刺激就容易把交易变成赌博。</p><p>书中批判了几类常见迷思：以为自己天生聪明就能赢；以为亏损只是因为本金太少；以为买一个自动系统就能躺赚；以为跟随某位“大师”就能逃过独立思考。</p><p>本章很特别的一点，是把交易失控与成瘾行为类比。亏损交易者常常不是没有规则，而是在压力下背叛规则。作者借“匿名戒酒会”的思路强调：先承认自己无法靠意志随便战胜冲动，再通过规则、记录和每日执行来恢复控制。</p><p>赢家不是没有情绪，而是不会让情绪接管账户。成熟交易者关注的是过程质量：有没有按系统执行、有没有遵守风险限制、有没有复盘，而不是单笔盈亏带来的快感或痛苦。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>不要把交易当作证明自我的场所。</li><li>警惕“大师崇拜”和“神奇系统”幻想。</li><li>自律不是口号，而是事先写下规则、盘中遵守规则、盘后复盘规则。</li><li>正确交易比赚钱本身更重要；长期看，正确过程才会带来结果。</li></ul>
+</section>
+
+
+<section id="ch2" class="chapter-card">
+  <h3>第2章 群体心理：价格是市场参与者情绪与共识的瞬间结果</h3>
+  <div class="core"><strong>核心：</strong>市场不是一个冷冰冰的机器，而是由无数参与者组成的群体。价格反映的是当下买卖双方的力量、记忆、恐惧、希望和共识。</div>
+  <div class="explain"><p>作者把价格解释为买卖双方在某一刻达成的“价值共识”。每一笔成交都意味着买方认为价格值得买，卖方认为价格值得卖；下一秒共识变化，价格也会变化。</p><p>市场群体会制造趋势。上涨时，乐观、贪婪和追涨心理会互相强化；下跌时，恐惧、止损、强平和悲观叙事会互相加速。个体一旦融入群体，就容易丧失独立判断。</p><p>群体心理还解释了为什么新闻、传言、专家观点常常不能直接带来盈利。市场早已消化了很多公开信息，真正重要的是群体对这些信息的反应是否改变。</p><p>作者强调交易者要“观察市场，管好自己”。预测当然有吸引力，但处理当下信息、控制风险、遵守计划比追求水晶球式预言更重要。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>价格是买卖双方力量平衡的结果。</li><li>趋势背后是群体情绪持续强化。</li><li>不要把自己交给群体；交易者必须保持独立。</li><li>处理市场，比预测市场更重要。</li></ul>
+</section>
+
+
+<section id="ch3" class="chapter-card">
+  <h3>第3章 传统图形分析：图表是群体行为留下的足迹</h3>
+  <div class="core"><strong>核心：</strong>传统图形分析不是神秘图案学，而是用支撑、压力、趋势线、缺口、形态等工具理解群体记忆和买卖力量。</div>
+  <div class="explain"><p>柱状图、K线、市场轮廓等图形的价值，在于它们把价格变化可视化。图表本身不会预测未来，但能帮助交易者观察力量变化和关键区域。</p><p>支撑与压力来自市场记忆。曾经买入却被套的人、错过机会的人、获利想兑现的人，都会在相近价位做出反应，所以关键价位常常反复影响价格。</p><p>趋势线和通道用于观察市场方向与速度。趋势线不是随手画线，而要看触点、持续时间、成交量配合和突破方式。有效突破与假突破的区别，往往需要结合后续确认和风险控制。</p><p>缺口和形态反映情绪突变。突破缺口通常代表新力量进入；中继缺口可能表示趋势加速；衰竭缺口常出现在情绪过热之后。头肩形、矩形、旗形、三角形、双重顶底等形态，都要放在趋势背景中理解。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>图形分析的核心是解释群体行为，不是机械背形态。</li><li>支撑压力越被市场记住，影响越强。</li><li>趋势线、缺口、形态都需要结合成交量、时间周期和止损。</li><li>不要因为“看起来像某个形态”就忽视风险。</li></ul>
+</section>
+
+
+<section id="ch4" class="chapter-card">
+  <h3>第4章 计算机化技术分析：指标是工具箱，不是自动赚钱机器</h3>
+  <div class="core"><strong>核心：</strong>本章系统讲解移动平均、MACD、趋向系统、动能、威廉指标、随机指标、RSI 等工具。重点不是指标名称，而是指标背后的市场心理与适用环境。</div>
+  <div class="explain"><p>移动平均用于平滑价格，帮助识别趋势方向。价格在均线上下波动，均线斜率比单个交叉更重要；不同周期会改变灵敏度，短周期更敏感但噪声多，长周期更稳定但滞后。</p><p>MACD 与 MACD 柱是作者非常重视的工具。MACD 用两条指数均线的差异观察多空力量，MACD 柱则展示 MACD 与信号线之间的差距变化。柱体方向变化往往比位置本身更值得关注，背离尤其重要。</p><p>趋向系统、动能、变动率、平滑变动率、威廉指标、随机指标、RSI 都在回答类似问题：趋势是否存在？力量是否增强？价格是否过度延伸？市场是否出现背离？</p><p>本章的关键不是“哪个指标最好”，而是趋势指标与振荡指标适用环境不同：趋势行情中，趋势跟随指标更有用；震荡行情中，振荡指标更有用。把指标混在一起凑结论，很容易得到自己想看的答案。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>指标要服务于交易决策，而不是替代交易思考。</li><li>趋势指标适合趋势行情，振荡指标适合区间行情。</li><li>背离是重要信号，但必须配合趋势背景与风险控制。</li><li>不要堆砌指标；指标越多，不一定越准确。</li></ul>
+</section>
+
+
+<section id="ch5" class="chapter-card">
+  <h3>第5章 被忽视的要素：成交量、持仓量与时间</h3>
+  <div class="core"><strong>核心：</strong>价格告诉你市场走到哪里，成交量和持仓量告诉你背后有多少参与和承诺，时间因素则提醒你趋势和周期会有节奏。</div>
+  <div class="explain"><p>成交量代表参与程度。价格上涨伴随成交量放大，通常说明上涨获得更多支持；价格上涨但成交量萎缩，可能表示追随者不足。下跌同理，需要结合背景判断。</p><p>OBV、A/D 等成交量指标试图把成交量与价格方向结合，观察资金流入流出和买卖压力。它们的价值常在于提前出现背离。</p><p>持仓量主要用于期货市场。持仓量上升说明新资金进入，趋势可能更有持续性；持仓量下降说明资金离开，趋势可能失去推动力。要结合价格方向综合判断。</p><p>时间维度包括周期、季节性、折返和数字节奏。作者并不是鼓励迷信周期，而是提醒交易者：价格、成交量、时间共同构成市场结构。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>价格之外，还要看成交量和持仓量。</li><li>量能背离常常比价格本身更早发出警告。</li><li>时间周期会影响交易信号的质量。</li><li>单一维度不足以构成完整判断。</li></ul>
+</section>
+
+
+<section id="ch6" class="chapter-card">
+  <h3>第6章 股市指标：用市场宽度观察整体健康程度</h3>
+  <div class="core"><strong>核心：</strong>个股或指数价格可能掩盖内部结构，股市指标帮助交易者观察市场上涨是否广泛、下跌是否扩散、情绪是否过热。</div>
+  <div class="explain"><p>新高—新低指数关注创出新高与新低股票的差异。它像市场内部健康指标：如果指数创新高，但新高股票数量减少，说明上涨基础变窄，风险上升。</p><p>TRIN 等指标从上涨/下跌家数和成交量角度观察市场压力。它们常用于识别短期超买、超卖和恐慌状态。</p><p>腾落线、最活跃股票和其他广度指标共同提醒交易者：指数只是表层，市场内部是否同步更重要。</p><p>这一章的价值在于帮助交易者从单一价格图表跳出来，看见市场整体结构。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>指数上涨不等于市场健康。</li><li>广度指标能识别上涨基础是否变窄。</li><li>市场内部结构变化常早于指数转向。</li><li>股市指标更适合用于背景判断，而不是单独下单。</li></ul>
+</section>
+
+
+<section id="ch7" class="chapter-card">
+  <h3>第7章 心理指标：当多数人站到一边，风险往往开始累积</h3>
+  <div class="core"><strong>核心：</strong>心理指标关注投资顾问、媒体、广告、内部人和会员行为等信息，用来判断市场情绪是否过度一致。</div>
+  <div class="explain"><p>一致性指标的思路是反向思考：当看多或看空高度一致时，市场可能已经消化了这种观点，剩余推动力反而不足。</p><p>媒体和广告常是滞后信号。热门故事频繁登上媒体，可能说明大众情绪已经进入高潮；金融广告密集推销某类产品，也可能暗示该主题已被过度包装。</p><p>投入指标关注参与者是否真正拿钱行动。观点可以随口说，但真实仓位、内部人交易、会员行为更能体现利益相关者的判断。</p><p>心理指标不能机械反向。市场可以在极端情绪中继续极端一段时间，所以必须和趋势、技术信号、风险管理结合。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>极端一致的观点常常危险。</li><li>媒体热度和广告热度往往滞后于趋势。</li><li>真实投入比口头观点更重要。</li><li>反向思维要有触发条件，不能盲目逆势。</li></ul>
+</section>
+
+
+<section id="ch8" class="chapter-card">
+  <h3>第8章 新指标：透视指标与劲道指数</h3>
+  <div class="core"><strong>核心：</strong>作者提出的透视指标和劲道指数，试图把价格、均线、成交量与多空力量结合起来，更直接地观察买卖双方的强弱。</div>
+  <div class="explain"><p>透视指标（Elder-Ray）通常由牛力和熊力构成，用最高价、最低价与指数均线比较，观察多方能把价格推到多高、空方能把价格压到多低。</p><p>劲道指数（Force Index）把价格变化与成交量结合，衡量推动价格变化的力量。短期劲道指数可帮助寻找回调买点或反弹卖点，中期劲道指数可用于观察趋势力量。</p><p>这两个指标都体现作者的核心思想：指标不是抽象数学，而要能解释市场心理。牛力、熊力、成交量、价格变化，本质上都是交易者行为的痕迹。</p><p>使用这些指标时仍要注意时间周期和趋势背景。单次信号不能替代系统。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>透视指标用于观察多空双方相对均线的力量。</li><li>劲道指数把价格变化和成交量结合起来。</li><li>指标越能解释行为，越有实战意义。</li><li>新指标也不能脱离交易系统和止损。</li></ul>
+</section>
+
+
+<section id="ch9" class="chapter-card">
+  <h3>第9章 交易系统：三重滤网把趋势、回调和入场合在一起</h3>
+  <div class="core"><strong>核心：</strong>本章是全书最实操的一章。作者强调不要依赖单一指标，而要用多时间周期和多层过滤提高交易质量。</div>
+  <div class="explain"><p>三重滤网的第一层看更高一级时间周期，判断市场潮流，只顺着大方向寻找机会。比如以日线交易为中期，就先看周线趋势。</p><p>第二层回到交易周期，寻找与大趋势相反的短期波动。大趋势向上时，等待日线回调；大趋势向下时，等待日线反弹。这样做的目的，是在顺势前提下获得更好的价格。</p><p>第三层进入更短周期或具体触发条件，用突破、止损买单/卖单等方式执行入场。它把“方向判断”和“入场执行”分开，减少追涨杀跌。</p><p>抛物线系统和通道交易系统体现不同风格：前者更偏跟踪和止损反转，后者强调价格围绕价值区间波动。无论使用哪种系统，都必须明确进场、出场、止损和仓位。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>先看大周期方向，再找中周期回调，最后用小周期触发入场。</li><li>趋势跟随指标与振荡指标要分层使用，而不是混成一锅。</li><li>系统是一套流程，不是一个神奇指标。</li><li>每次交易必须同时回答：为什么进、在哪进、错了在哪退、买多少。</li></ul>
+</section>
+
+
+<section id="ch10" class="chapter-card">
+  <h3>第10章 风险管理：先活下来，再谈赚钱</h3>
+  <div class="core"><strong>核心：</strong>最后一章把全书落到资金管理。作者认为交易的首要目标是生存，其次是稳定收益，最后才是高额回报。</div>
+  <div class="explain"><p>本章从情绪与概率讲起。很多交易者不是没有好机会，而是无法接受亏损，导致该止损时不卖、该停止时继续赌、该缩小仓位时反而加码。</p><p>资金管理的核心是控制单笔风险。书中强调 2% 原则：单笔交易最大损失应限制在账户资金的一小部分内。这样即使连续亏损，也不会被一次错误摧毁。</p><p>作者强烈反对亏损后加倍下注。逢输加倍看似能扳回损失，但只要遇到连续错误，就会把账户推向毁灭。正确做法是盈利并且系统有效时逐步增加，亏损或系统失灵时减少。</p><p>出场比进场更能体现成熟度。成熟交易者先考虑风险、止损和退出；业余交易者先幻想利润。交易完成后还要复盘，不仅看结果，也看是否遵守规则。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>生存第一，稳定第二，高收益第三。</li><li>单笔风险要预先限定；不要把希望当止损。</li><li>亏损后加倍下注是高危行为。</li><li>出场、止损、复盘是交易系统不可分割的一部分。</li></ul>
+</section>
+
+
+<section id="afterword" class="chapter-card">
+  <h3>后记：系统、资金管理都有了以后，还要敢于扣动扳机</h3>
+  <div class="core"><strong>核心：</strong>后记提醒：学习不是为了永远模拟，交易者最终要在规则保护下执行真实决策，并在长期实践中持续修正。</div>
+  <div class="explain"><p>作者把下单比作滑雪：系统、资金管理和止损规则是装备，但站在山顶不敢滑下去，就仍然不是滑雪者。</p><p>真正的交易者会持续学习。市场变化很快，旧机会会消失，新机会会出现；谦卑、复盘、修正，比寻找终极答案更可靠。</p><p>这一部分与导言形成呼应：交易是自我训练，不只是技术训练。</p></div>
+  <h4>本章要点</h4>
+  <ul><li>不要用无限学习逃避执行。</li><li>执行必须建立在系统和风控之上。</li><li>交易能力来自长期实践、记录和修正。</li></ul>
+</section>
+
+  </section>
+
+  <section id="indicators" class="panel">
+    <h2>四、技术指标速查表</h2>
+    <p>下面这张表把书中涉及的主要指标按“用途—看法—风险”整理。它适合作为复习和实盘前检查。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>工具/指标</th>
+          <th>主要用途</th>
+          <th>重点看什么</th>
+          <th>常见误用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>移动平均 MA / EMA</td><td>识别趋势方向、平滑噪声</td><td>关注斜率和价格相对位置，不要只看交叉</td><td>震荡行情中容易频繁假信号</td></tr>
+<tr><td>MACD / MACD柱</td><td>观察趋势动能和多空力量变化</td><td>关注柱体方向、零轴位置与背离</td><td>背离可能提前很久出现，需等待触发</td></tr>
+<tr><td>趋向系统 DMI/ADX</td><td>判断趋势是否足够强</td><td>强趋势适合顺势策略</td><td>弱趋势中信号价值下降</td></tr>
+<tr><td>动能/ROC/S-ROC</td><td>衡量价格变化速度</td><td>观察超买超卖和背离</td><td>强趋势中可能长期超买或超卖</td></tr>
+<tr><td>威廉指标、随机指标、RSI</td><td>识别短期过热/过冷</td><td>震荡行情中较有用</td><td>趋势行情中容易过早逆势</td></tr>
+<tr><td>成交量、OBV、A/D</td><td>观察参与度和资金流向</td><td>量价配合可确认趋势，背离可预警</td><td>不同市场成交量可靠性不同</td></tr>
+<tr><td>持仓量 OI</td><td>观察期货市场资金进入或退出</td><td>结合价格方向判断趋势质量</td><td>主要适用于期货，不适用于所有品种</td></tr>
+<tr><td>NH-NL、TRIN、腾落线</td><td>观察股市内部广度与情绪</td><td>判断指数背后的市场健康</td><td>更多用于背景过滤，不宜单独下单</td></tr>
+<tr><td>透视指标 Elder-Ray</td><td>观察牛力与熊力</td><td>结合均线趋势寻找顺势机会</td><td>单一信号仍需系统过滤</td></tr>
+<tr><td>劲道指数 Force Index</td><td>把价格变化和成交量结合</td><td>短期找回调，中期看力量</td><td>成交量异常会扭曲读数</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="system" class="panel">
+    <h2>五、三重滤网交易系统：把“方向、时机、执行”分开</h2>
+    <p>三重滤网的思想非常重要：不要让一个指标同时承担所有任务。先用大周期判断方向，再用交易周期寻找回调，最后用更短周期或触发条件执行入场。</p>
+    <ol class="workflow">
+      <li><strong>1. 定义交易周期</strong><span>先明确自己要做日线、小时线还是更短周期。周期不同，信号和止损都不同。</span></li>
+<li><strong>2. 看高一级周期</strong><span>用趋势工具判断大方向。只顺着大潮流寻找机会。</span></li>
+<li><strong>3. 在交易周期等回调</strong><span>大趋势向上时等回落，大趋势向下时等反弹。避免在情绪最热时追单。</span></li>
+<li><strong>4. 设定触发入场</strong><span>用突破、反转信号或短周期确认来执行，不因为“感觉差不多”就进场。</span></li>
+<li><strong>5. 先算止损，再算仓位</strong><span>先确定错在哪里，再用账户风险比例倒推出可以买多少。</span></li>
+<li><strong>6. 写下交易计划</strong><span>入场理由、无效条件、止损、目标、跟踪方式和复盘点都要写清楚。</span></li>
+<li><strong>7. 盘中执行，盘后复盘</strong><span>盘中少解释，多执行；盘后检查是否遵守规则，而不只看盈亏。</span></li>
+    </ol>
+    <div class="formula">
+      仓位计算的通用思路：<br>
+      可承受单笔风险金额 = 账户资金 × 单笔风险比例<br>
+      每单位风险 = |入场价 − 止损价| × 合约/股票乘数<br>
+      可交易数量 ≈ 可承受单笔风险金额 ÷ 每单位风险
+    </div>
+  </section>
+
+  <section id="risk" class="panel">
+    <h2>六、风险管理重点</h2>
+    <p>本书最值得反复记住的一句话是：生存第一。交易者不是靠一次大赚证明自己，而是靠长期避免毁灭性亏损来保留机会。</p>
+    <div class="grid">
+      <div class="concept">
+        <h4>2%原则</h4>
+        <p>单笔交易的最大亏损应控制在账户资金的小比例内。书中强调的 2% 原则，是为了防止连续亏损摧毁账户。</p>
+      </div>
+      <div class="concept">
+        <h4>月度亏损限制</h4>
+        <p>后记中提到把月度最大亏损控制在大约 6%～8% 的范围。达到限制后应暂停，复盘系统和状态。</p>
+      </div>
+      <div class="concept">
+        <h4>拒绝逢输加倍</h4>
+        <p>亏损后加码摊平是典型自毁行为。越是想快速扳回，越容易扩大错误。</p>
+      </div>
+      <div class="concept">
+        <h4>先定退出</h4>
+        <p>进场前必须知道：什么情况说明我错了？错了在哪里离开？损失是多少？</p>
+      </div>
+      <div class="concept">
+        <h4>复盘过程</h4>
+        <p>复盘不只看赚亏，还要看是否遵守计划、是否临盘改规则、是否过度交易。</p>
+      </div>
+      <div class="concept">
+        <h4>慢慢致富</h4>
+        <p>稳定、可复制的收益比短期暴利更重要。暴利通常会诱导更大的风险暴露。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mistakes" class="panel">
+    <h2>七、常见误区与改法</h2>
+    <div class="mistakes">
+      
+    <div class="mistake">
+      <h4>把交易当作刺激</h4>
+      <p><strong>表现：</strong>追涨杀跌、频繁操作、亏损后急于扳回。</p>
+      <p><strong>改法：</strong>把每笔交易写成计划：入场理由、止损、目标、仓位；没有计划不下单。</p>
+    </div>
+    
+
+    <div class="mistake">
+      <h4>崇拜大师或神奇指标</h4>
+      <p><strong>表现：</strong>放弃独立判断，跟随别人观点承担自己的亏损。</p>
+      <p><strong>改法：</strong>只学习方法逻辑，不复制结论；用历史测试和交易记录验证。</p>
+    </div>
+    
+
+    <div class="mistake">
+      <h4>忽视交易成本</h4>
+      <p><strong>表现：</strong>看对方向仍赚不到钱，尤其在短线频繁交易中。</p>
+      <p><strong>改法：</strong>把佣金、点差、滑点纳入每笔交易的真实盈亏。</p>
+    </div>
+    
+
+    <div class="mistake">
+      <h4>逆势用振荡指标抄底摸顶</h4>
+      <p><strong>表现：</strong>趋势行情中越跌越买、越涨越空。</p>
+      <p><strong>改法：</strong>先用高一级周期判断方向，再决定振荡信号是否可用。</p>
+    </div>
+    
+
+    <div class="mistake">
+      <h4>亏损后加仓摊平</h4>
+      <p><strong>表现：</strong>小错变大错，最终爆仓或大幅回撤。</p>
+      <p><strong>改法：</strong>只在盈利仓位且风险重新受控时考虑加仓。</p>
+    </div>
+    
+
+    <div class="mistake">
+      <h4>没有出场规则</h4>
+      <p><strong>表现：</strong>盈利回吐，亏损扩大。</p>
+      <p><strong>改法：</strong>进场前就设置止损；盘后根据系统评估是否移动止损或离场。</p>
+    </div>
+    
+
+    <div class="mistake">
+      <h4>仓位过大</h4>
+      <p><strong>表现：</strong>心理压力飙升，无法执行系统。</p>
+      <p><strong>改法：</strong>用固定风险比例倒推仓位，而不是凭感觉买多少。</p>
+    </div>
+    
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>八、实盘前检查清单</h2>
+    <div class="checklist">
+      <label><input type="checkbox"> 我知道当前交易属于哪个时间周期。</label>
+      <label><input type="checkbox"> 我看过高一级周期，并确认方向或背景。</label>
+      <label><input type="checkbox"> 我知道这笔交易的入场触发条件。</label>
+      <label><input type="checkbox"> 我已经写下止损价，而不是准备临场决定。</label>
+      <label><input type="checkbox"> 我已经按风险比例计算仓位。</label>
+      <label><input type="checkbox"> 如果连续亏损，我知道何时暂停交易。</label>
+      <label><input type="checkbox"> 这笔交易不是为了扳回上一笔亏损。</label>
+      <label><input type="checkbox"> 我能接受这笔交易失败，并按计划退出。</label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>九、最值得带走的 12 条结论</h2>
+    <ol>
+      <li>交易是负和游戏，成本是真实敌人。</li>
+      <li>技术分析的目的不是预测一切，而是提高决策质量。</li>
+      <li>市场价格是群体共识的瞬间结果。</li>
+      <li>支撑与压力来自市场记忆。</li>
+      <li>趋势指标和振荡指标不能不分环境地混用。</li>
+      <li>成交量、持仓量和广度指标能揭示价格背后的力量。</li>
+      <li>极端一致的市场观点往往意味着风险。</li>
+      <li>交易系统要明确方向、入场、出场、止损和仓位。</li>
+      <li>三重滤网的价值在于多周期过滤，而不是某个单独指标。</li>
+      <li>资金管理比寻找完美买点更重要。</li>
+      <li>亏损后加倍下注是自毁，不是勇敢。</li>
+      <li>长期交易能力来自记录、复盘、修正和持续学习。</li>
+    </ol>
+  </section>
+
+  <section id="toc" class="panel">
+    <h2>十、原书目录概览</h2>
+    <p class="note">以下目录条目从你上传的 EPUB 自动提取，用于帮助定位原书结构。</p>
+    <details open>
+      <summary>展开/收起目录（共 297 项）</summary>
+      <ol class="toc-list">
+        <li>译者序</li>
+<li>导言</li>
+<li>交易——最后一步</li>
+<li>我如何开始交易</li>
+<li>你真想成功吗</li>
+<li>心理是关键</li>
+<li>别坐过山车</li>
+<li>只是男人的游戏？</li>
+<li>本书内容安排</li>
+<li>运气不在你这边</li>
+<li>负和游戏</li>
+<li>佣金</li>
+<li>成交价差</li>
+<li>总损失</li>
+<li>第1章 个体心理</li>
+<li>1.1 为什么交易</li>
+<li>实现自我</li>
+<li>1.2 幻想与现实</li>
+<li>1.2.1 头脑迷思</li>
+<li>1.2.2 资金不足的迷思</li>
+<li>1.2.3 自动导航迷思</li>
+<li>1.2.4 个人崇拜</li>
+<li>1.2.5 交易时睁大双眼</li>
+<li>1.3 市场大师</li>
+<li>1.3.1 市场周期大师</li>
+<li>1.3.2 神奇方法大师</li>
+<li>1.3.3 已故型大师</li>
+<li>1.3.4 大师的追随者</li>
+<li>1.4 自毁</li>
+<li>1.4.1 赌博</li>
+<li>1.4.2 自毁</li>
+<li>1.4.3 撞车比赛</li>
+<li>1.4.4 控制自毁行为</li>
+<li>1.5 交易心理</li>
+<li>1.5.1 通权达变</li>
+<li>1.5.2 改变我的交易方式的灵感</li>
+<li>1.6 从匿名戒酒会领悟到的交易经验</li>
+<li>1.6.1 否认酗酒</li>
+<li>1.6.2 低谷</li>
+<li>1.6.3 第1步</li>
+<li>1.6.4 一次一天</li>
+<li>1.6.5 匿名戒酒会的一次聚会</li>
+<li>1.7 匿名止损会</li>
+<li>1.7.1 交易的冲动</li>
+<li>1.7.2 进洞</li>
+<li>1.7.3 大挫折</li>
+<li>1.7.4 第1步</li>
+<li>1.7.5 一个人的聚会</li>
+<li>1.8 赢家与输家</li>
+<li>1.8.1 像大海一样</li>
+<li>1.8.2 情绪化交易</li>
+<li>1.8.3 主导自己的生活</li>
+<li>第2章 群体心理</li>
+<li>2.1 价格为何物</li>
+<li>2.1.1 价格之争</li>
+<li>2.1.2 解决冲突</li>
+<li>2.1.3 价值共识</li>
+<li>2.1.4 行为模式</li>
+<li>2.2 市场是什么</li>
+<li>2.2.1 全球群体</li>
+<li>2.2.2 是群体而非个体</li>
+<li>2.2.3 资金来源</li>
+<li>2.2.4 内幕消息</li>
+<li>2.3 交易情景</li>
+<li>2.3.1 个人投资者</li>
+<li>2.3.2 机构投资者</li>
+<li>2.3.3 铸剑者</li>
+<li>2.3.4 咨询师</li>
+<li>2.3.5 交易竞赛</li>
+<li>2.4 你与市场群体</li>
+<li>2.4.1 群体中的专家</li>
+<li>2.4.2 为何加入群体</li>
+<li>2.4.3 群体心智</li>
+<li>2.4.4 谁领导</li>
+<li>2.4.5 独立</li>
+<li>2.5 趋势的心理因素</li>
+<li>2.5.1 强势情感</li>
+<li>2.5.2 上涨与下跌</li>
+<li>2.5.3 趋势领袖</li>
+<li>2.5.4 社会心理</li>
+<li>2.6 处理与预测</li>
+<li>2.6.1 民意测验</li>
+<li>2.6.2 水晶球</li>
+<li>2.6.3 观察市场，管好自己</li>
+<li>第3章 传统图形分析</li>
+<li>3.1 图形</li>
+<li>3.1.1 历史概况</li>
+<li>3.1.2 柱形图的含义</li>
+<li>3.1.3 日本蜡烛图</li>
+<li>3.1.4 市场轮廓</li>
+<li>3.1.5 有效市场、随机游走与自然法则</li>
+<li>3.2 支撑与压力</li>
+<li>3.2.1 记忆、痛苦与后悔</li>
+<li>3.2.2 支撑与压力的强度</li>
+<li>3.2.3 交易法则</li>
+<li>3.2.4 真突破与假突破</li>
+<li>3.3 趋势与区间振荡</li>
+<li>3.3.1 群体心理</li>
+<li>3.3.2 难以决策的右边</li>
+<li>3.3.3 方法与技巧</li>
+<li>3.3.4 交易或等待</li>
+<li>3.3.5 不同时间周期的图形互相冲突</li>
+<li>3.4 趋势线</li>
+<li>3.4.1 怎样画趋势线</li>
+<li>3.4.2 趋势线评级</li>
+<li>3.4.3 趋势线突破</li>
+<li>3.4.4 交易法则</li>
+<li>3.4.5 趋势线通道</li>
+<li>3.4.6 初始趋势线</li>
+<li>3.4.7 有关趋势线的其他情况</li>
+<li>3.5 缺口</li>
+<li>3.5.1 普通缺口</li>
+<li>3.5.2 突破缺口</li>
+<li>3.5.3 中继缺口</li>
+<li>3.5.4 衰竭缺口</li>
+<li>3.5.5 交易法则</li>
+<li>3.5.6 有关缺口的其他方面</li>
+<li>3.6 图形形态</li>
+<li>3.6.1 头肩顶</li>
+<li>3.6.2 交易法则</li>
+<li>3.6.3 巴什克维尔的猎犬</li>
+<li>3.6.4 内凹的头肩形</li>
+<li>3.6.5 矩形</li>
+<li>3.6.6 交易法则</li>
+<li>3.6.7 盘整和旗形</li>
+<li>3.6.8 三角形</li>
+<li>3.6.9 交易法则</li>
+<li>3.6.10 非典型的三角形</li>
+<li>3.6.11 双重顶和双重底</li>
+<li>第4章 计算机化技术分析</li>
+<li>4.1 交易中的计算机</li>
+<li>4.1.1 开车还是走路</li>
+<li>4.1.2 计算机化分析的三个步骤</li>
+<li>4.1.3 工具箱</li>
+<li>4.1.4 黑匣子</li>
+<li>4.1.5 灰匣子</li>
+<li>4.1.6 计算机</li>
+<li>4.1.7 市场数据</li>
+<li>4.1.8 三类主要指标</li>
+<li>4.2 移动平均</li>
+<li>4.2.1 报警两次</li>
+<li>4.2.2 市场心理</li>
+<li>4.2.3 指数移动平均</li>
+<li>4.2.4 选择移动平均的时长</li>
+<li>4.2.5 交易法则</li>
+<li>4.2.6 机械系统</li>
+<li>4.2.7 有关MA的其他情况</li>
+<li>4.3 MACD与MACD柱</li>
+<li>4.3.1 构造MACD指标的步骤</li>
+<li>4.3.2 市场心理</li>
+<li>4.3.3 交易法则</li>
+<li>4.3.4 有关MACD指标的其他情况</li>
+<li>4.3.5 MACD柱</li>
+<li>4.3.6 市场心理</li>
+<li>4.3.7 交易法则</li>
+<li>4.3.8 何时会出现新高或新低</li>
+<li>4.3.9 技术分析中最强的信号</li>
+<li>4.3.10 有关MACD柱的其他情况</li>
+<li>4.4 趋向系统</li>
+<li>4.4.1 如何构造趋向系统</li>
+<li>4.4.2 群体行为</li>
+<li>4.4.3 交易法则</li>
+<li>4.5 动能指标、变动率和平滑变动率</li>
+<li>4.5.1 超买和超卖</li>
+<li>4.5.2 背离种类</li>
+<li>4.5.3 动能指标和变动率</li>
+<li>4.5.4 群体心理</li>
+<li>4.5.5 交易法则</li>
+<li>4.5.6 平滑变动率</li>
+<li>4.5.7 群体行为</li>
+<li>4.5.8 交易法则</li>
+<li>4.6 威廉指标</li>
+<li>4.6.1 群体心理</li>
+<li>4.6.2 交易法则</li>
+<li>4.6.2.1 背离</li>
+<li>4.6.2.2 失败振荡</li>
+<li>4.6.2.3 超买和超卖</li>
+<li>4.7 随机指标</li>
+<li>4.7.1 群体心理</li>
+<li>4.7.2 交易法则</li>
+<li>4.7.2.1 背离</li>
+<li>4.7.2.2 超买与超卖</li>
+<li>4.7.2.3 线的方向</li>
+<li>4.7.3 有关随机指标的其他情况</li>
+<li>4.8 相对强弱指标</li>
+<li>4.8.1 群体心理</li>
+<li>4.8.2 交易法则</li>
+<li>4.8.3 有关RSI指标的其他情况</li>
+<li>第5章 被忽视的要素</li>
+<li>5.1 成交量</li>
+<li>5.1.1 群体心理</li>
+<li>5.1.2 交易法则</li>
+<li>5.1.3 有关成交量的其他情况</li>
+<li>5.2 基于成交量的指标</li>
+<li>5.2.1 能量潮</li>
+<li>5.2.2 群体心理</li>
+<li>5.2.3 交易信号</li>
+<li>5.2.4 有关OBV的其他情况</li>
+<li>5.2.5 收集派发指标</li>
+<li>5.2.6 群体行为</li>
+<li>5.2.7 交易法则</li>
+<li>5.2.8 有关A/D的其他情况</li>
+<li>5.3 持仓量</li>
+<li>5.3.1 群体心理</li>
+<li>5.3.2 交易法则</li>
+<li>5.3.3 有关持仓量的其他情况</li>
+<li>5.4 夏历指数</li>
+<li>5.4.1 如果构造HPI</li>
+<li>5.4.2 群体心理</li>
+<li>5.4.3 交易法则</li>
+<li>5.5 时间</li>
+<li>5.5.1 周期</li>
+<li>5.5.2 指标的季节</li>
+<li>5.5.3 折返</li>
+<li>5.5.4 数字5</li>
+<li>第6章 股市指标</li>
+<li>6.1 新高——新低指数</li>
+<li>6.1.1 如何构造新高——新低指数</li>
+<li>6.1.2 群体心理</li>
+<li>6.1.3 交易法则</li>
+<li>6.1.4 有关NH—NL的其他情况</li>
+<li>6.2 交易者指数与其他股市指标</li>
+<li>6.2.1 如何计算TRIN</li>
+<li>6.2.2 群体心理</li>
+<li>6.2.3 交易法则</li>
+<li>6.2.4 有关TRIN的其他情况</li>
+<li>6.2.5 腾落指数</li>
+<li>6.2.6 最活跃的股票</li>
+<li>6.2.7 其他股市指标</li>
+<li>第7章 心理指标</li>
+<li>7.1 一致性指标</li>
+<li>7.1.1 跟踪投资顾问们的观点</li>
+<li>7.1.1.1 投资者信息</li>
+<li>7.1.1.2 市场风向标</li>
+<li>7.1.2 来自媒体的信号</li>
+<li>7.1.3 来自广告的信号</li>
+<li>7.2 投入指标</li>
+<li>7.2.1 交易者的投入</li>
+<li>7.2.2 内部人交易</li>
+<li>7.2.3 股票交易所的会员</li>
+<li>7.2.4 零股交易</li>
+<li>第8章 新指标</li>
+<li>8.1 透视指标</li>
+<li>8.1.1 如何构造透视指标</li>
+<li>8.1.2 交易心理</li>
+<li>8.1.3 交易法则</li>
+<li>8.1.3.1 买与卖</li>
+<li>8.1.3.2 放空与回补</li>
+<li>8.2 劲道指数</li>
+<li>8.2.1 如何构造劲道指数</li>
+<li>8.2.2 交易心理</li>
+<li>8.2.3 交易法则</li>
+<li>8.2.3.1 短期劲道指数</li>
+<li>8.2.3.2 中期劲道指数</li>
+<li>第9章 交易系统</li>
+<li>9.1 三重滤网交易系统</li>
+<li>9.1.1 趋势跟随指标与振荡指标</li>
+<li>9.1.2 选择时间周期——因素5</li>
+<li>9.1.3 第一层滤网——市场潮流</li>
+<li>9.1.4 第二层滤网——市场波浪</li>
+<li>9.1.5 第三层滤网——盘中突破</li>
+<li>9.1.6 止损</li>
+<li>9.2 抛物线交易系统</li>
+<li>9.2.1 如何构造抛物线</li>
+<li>9.2.2 交易心理</li>
+<li>9.2.3 交易法则</li>
+<li>9.3 通道交易系统</li>
+<li>9.3.1 构造通道的4种方法</li>
+<li>9.3.2 移动平均线通道</li>
+<li>9.3.3 群体心理</li>
+<li>9.3.4 交易法则</li>
+<li>9.3.5 标准差通道</li>
+<li>9.3.6 有关通道的其他情况</li>
+<li>第10章 风险管理</li>
+<li>10.1 情绪与概率</li>
+<li>10.1.1 为什么强尼不能卖出</li>
+<li>10.1.2 概率与数盲</li>
+<li>10.1.3 正数期望值</li>
+<li>10.2 资金管理</li>
+<li>10.2.1 生存第一</li>
+<li>10.2.2 致富：慢慢来</li>
+<li>10.2.3 该冒多大风险</li>
+<li>10.2.4 逢输加倍</li>
+<li>10.2.5 最佳固定比例</li>
+<li>10.2.6 利润再投资</li>
+<li>10.3 出场</li>
+<li>10.3.1 质为先，利在后</li>
+<li>10.3.2 指标发出的信号</li>
+<li>10.3.3 利润目标、艾略特和斐波纳奇数列</li>
+<li>10.3.4 设定出场点</li>
+<li>10.3.5 交易完成之后</li>
+<li>后记</li>
+<li>扣动扳机</li>
+<li>永无止境的实践</li>
+<li>致谢</li>
+<li>参考文献</li>
+<li>作者简介</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>免责声明</h2>
+    <p>这份内容是读书总结和学习笔记，不构成投资建议、交易建议或收益承诺。任何交易都存在亏损风险，实际操作前应结合自身经验、资金状况和风险承受能力独立判断。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>文件来源：用户上传 EPUB。整理方式：提取书籍元数据和目录结构，并将主要思想改写为学习型总结。</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"45c2bf8136a245cd97f1c2e9a96c0730","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
